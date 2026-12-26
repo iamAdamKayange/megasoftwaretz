@@ -1,0 +1,114 @@
+/* Photography layer. Loaded last, so it refines the earlier theme files. */
+
+/* Hero: the Dar es Salaam skyline replaces the abstract artwork. */
+.hero{display:flex;align-items:center}
+.hero-photo{position:absolute;inset:0;z-index:-2}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:100% 70%}
+main.theme-dark .hero-photo img{filter:brightness(.74) saturate(.85)}
+main.theme-dark .hero:before{background:linear-gradient(90deg,#080d18 0%,rgba(8,13,24,.9) 34%,rgba(8,20,40,.42) 62%,rgba(8,20,40,.08) 100%),linear-gradient(0deg,#0b1422 0%,transparent 26%),linear-gradient(180deg,rgba(8,13,24,.7) 0%,transparent 20%)}
+main.theme-light .hero:before{background:linear-gradient(90deg,#e4edf5 0%,rgba(228,237,245,.93) 36%,rgba(228,237,245,.4) 62%,transparent 100%),linear-gradient(0deg,#dce7f1 0%,transparent 22%),linear-gradient(180deg,rgba(228,237,245,.85) 0%,transparent 18%)}
+.hero-copy{margin-top:0;max-width:640px}
+.hero h1{letter-spacing:-.045em}
+.hero-description{max-width:480px;font-size:17px;line-height:1.7}
+main.theme-dark .hero-description{color:#c3d0e2}
+main.theme-light .hero-description{color:#34506c}
+.hero-place{position:absolute;right:7.1%;bottom:31px;padding:8px 12px;font-size:13px;color:#f1f6ff;background:rgba(8,16,30,.72);border-radius:3px}
+
+/* Services: photo-led cards, two wide and three standard, with no empty cell. */
+.services-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.service-card{grid-column:span 2;padding:0 20px 20px;min-height:0;border-radius:4px}
+.service-card:nth-child(-n+2){grid-column:span 3}
+.service-photo{margin:0 -20px;aspect-ratio:16/10;overflow:hidden}
+.service-card:nth-child(-n+2) .service-photo{aspect-ratio:16/8}
+.service-photo img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.service-card:hover .service-photo img{transform:scale(1.04)}
+main.theme-dark .service-photo img{filter:brightness(.88)}
+.service-card h3{font-size:19px;margin:20px 0 8px}
+.service-card>p{font-size:15px;line-height:1.65}
+.card-bottom{gap:12px}
+.card-bottom>a{width:40px;height:40px;flex-shrink:0;font-size:15px}
+
+/* Work: the concept window sits over the city at sunset. */
+.work-visual{height:360px}
+.work-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* About, careers and process photos. */
+.about-photo{margin:0}
+.about-photo img{display:block;width:100%;aspect-ratio:13/10;object-fit:cover;border-radius:4px}
+.about-note{margin:22px 0 0;background:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;padding:2px 0 2px 16px}
+.careers-photo{display:block;width:100%;margin-top:32px;aspect-ratio:13/9;object-fit:cover;border-radius:4px}
+.process-body{display:grid;grid-template-columns:1.2fr .8fr;gap:7%;align-items:stretch}
+.process-list{list-style:none;margin:0;padding:0}
+.process-step{grid-template-columns:56px 1fr;align-items:baseline;padding:18px 0}
+.process-step:hover{padding-left:0;color:inherit}
+.step-name{margin:0;font-weight:600}
+.step-detail{margin:5px 0 0;font-size:15px;line-height:1.6;color:#a3b2c8}
+main.theme-light .step-detail{color:#48617c}
+.process-photo{width:100%;height:100%;min-height:0;object-fit:cover;border-radius:4px}
+
+/* Legibility: raise the smallest text and the faintest greys. */
+.eyebrow,.work-meta .eyebrow{font-size:12px;letter-spacing:.1em}
+.nav-links a,.header-cta,.button{font-size:14px}
+.nav-links{gap:28px;margin-left:32px}
+.button{min-height:48px;padding:0 20px}
+.preference-toggle{font-size:12px;height:40px;min-width:40px}
+.theme-toggle{font-size:17px}
+.section-intro,.about-body,.careers-intro>p:not(.eyebrow),.contact-copy>p:not(.eyebrow),.leader-bio{font-size:16px;line-height:1.75}
+.card-bottom>div span,.services-foot,.leader-photo-index,.form-heading,.about-note span,.social-link,.visual-index{font-size:11px}
+.hero-proof p,.work-note,.form-caption,.form-feedback,.form-feedback pre,.copy-message,.site-footer>p,.careers-email,.services-foot a{font-size:13px}
+.tz-label,.scroll-cue,.step-n{font-size:12px}
+.footer-right{font-size:11px;line-height:1.5}
+.brand-name{font-size:12px}.brand-name span{font-size:9px}
+.about-note p,.work-meta p,.leader-role{font-size:15px}
+.contact-form label{font-size:14px}
+.contact-form input,.contact-form select,.contact-form textarea{font-size:16px}
+main.theme-dark :is(.eyebrow,.section-intro,.service-card>p,.work-meta p,.work-note,.leader-bio,.form-caption,.hero-proof p,.tz-label,.scroll-cue,.services-foot,.footer-right,.site-footer>p,.step-n,.contact-copy>p,.form-heading span,.social-link){color:#a3b2c8}
+main.theme-dark .contact-form :is(input,textarea)::placeholder{color:#8d9db5}
+main.theme-dark .contact-form select:invalid{color:#a3b2c8}
+main.theme-dark .muted-heading{color:#8c9cb5}
+main.theme-light :is(.eyebrow,.section-intro,.service-card>p,.work-meta p,.work-note,.services-foot,.footer-right,.site-footer>p,.form-caption,.step-n,.hero-proof p,.tz-label,.scroll-cue,.contact-form ::placeholder,.form-heading span:last-child){color:#415a75}
+main.theme-light .muted-heading{color:#546d88}
+:is(a,button,input,select,textarea):focus-visible{outline:2px solid #69b7ff;outline-offset:3px}
+
+@media(max-width:1100px){.nav-links{gap:18px;margin-left:16px}.nav-links a,.header-cta{font-size:13px}}
+@media(max-width:980px) and (min-width:701px){.nav-links{gap:13px}.header-cta{display:none}.service-card,.service-card:nth-child(-n+2){grid-column:span 3}.service-card:last-child{grid-column:span 6}.service-card:nth-child(n) .service-photo{aspect-ratio:16/9}.service-card:last-child .service-photo{aspect-ratio:16/6}}
+@media(max-width:700px){
+.hero{min-height:100svh;display:flex;justify-content:flex-start;align-items:stretch;padding:104px 6% 250px}
+.hero-photo img{object-position:100% 100%}
+main.theme-dark .hero:before{background:linear-gradient(180deg,#080d18 0%,rgba(8,13,24,.93) 48%,rgba(8,13,24,.2) 78%,rgba(8,13,24,.1) 100%)}
+main.theme-light .hero:before{background:linear-gradient(180deg,#e4edf5 0%,rgba(228,237,245,.94) 50%,rgba(228,237,245,.15) 80%,transparent 100%)}
+.hero-copy{align-self:auto}.hero-description{font-size:16px}
+.hero-actions{flex-wrap:wrap}.hero-proof{display:none}.scroll-cue{display:none}.hero-place{right:6%;bottom:20px}
+.nav-links a{font-size:16px}.nav-links{margin:0;gap:0}
+.header-tools .header-cta{font-size:12px;padding:10px}.header-tools .header-cta .arrow{display:none}
+.services-grid{grid-template-columns:minmax(0,1fr)}
+.service-card,.service-card:nth-child(-n+2){grid-column:auto;padding:0 18px 18px}
+.service-photo{margin:0 -18px}
+.service-card:nth-child(n) .service-photo{aspect-ratio:16/9}
+.services-foot{flex-wrap:wrap}.services-foot .foot-rule{display:none}.services-foot>span:first-child{max-width:none}
+.work-card{grid-template-columns:minmax(0,1fr)}.work-visual{height:250px}
+.about-side{margin-top:36px}
+.process-body{grid-template-columns:minmax(0,1fr)}.process-photo{height:auto;aspect-ratio:4/3;margin-top:28px}
+.process-step{grid-template-columns:44px 1fr}.step-name{font-size:17px}
+.site-footer>p{width:100%}
+}
+@media(max-width:390px){.brand-name{display:none}}
+
+/* Small refinements after visual review. */
+.proof-line,.tz-label,.visual-index{display:none}
+.service-card:first-child .service-photo img{object-position:50% 20%}
+.window-copy span{font-size:10px;letter-spacing:.08em}
+.window-bar span{font-size:9px}
+.window-orb span{font-size:8px;bottom:-26px}
+.careers-intro h2{font-size:clamp(38px,4.3vw,56px)}
+main.theme-dark .button-quiet{background:rgba(8,16,30,.55);border-color:rgba(190,212,240,.4);color:#eaf2fd}
+main.theme-light .button-quiet{background:rgba(255,255,255,.78);border-color:rgba(35,72,111,.4);color:#173354}
+main.theme-light .menu-toggle i{background:#173354}
+@media(max-width:700px){.menu-toggle{order:3;width:40px;height:40px}.header-tools{margin-left:auto}.window-orb span{display:none}}
+.contact-copy .social-link{display:inline-block;margin-right:24px}
+@media(min-width:701px) and (max-width:980px){.hero-copy{max-width:430px}}
+@media(min-width:701px) and (max-width:980px){
+.hero-copy{max-width:370px}
+main.theme-light .hero:before{background:linear-gradient(90deg,#e4edf5 0%,rgba(228,237,245,.95) 48%,rgba(228,237,245,.3) 72%,transparent 100%),linear-gradient(180deg,rgba(228,237,245,.85) 0%,transparent 18%)}
+}
+@media(max-width:700px){main.theme-dark .nav-links{background:#090e1a}main.theme-light .nav-links{background:#eef4fa}.nav-links{transition:none}}
